@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山东电力现货市场峰平谷时段预测智能体 · VoltQuant</title>
+<meta name="description" content="查看山东电力现货市场七日峰平谷预测，逐小时解读模型概率，比较连续峰谷窗口。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23007668'/%3E%3Cpath d='M6 8l9 18L27 5 15 16l-3-8' fill='white'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#153536;font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--ink:#113c3b;--teal:#006d60;--muted:#617776;--line:#dce5e4;--a:#ffac78;--b:#e7edf1;--c:#6ad3bd;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:transparent;border:0;padding:0;transition:background .14s,color .14s}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0d8e80;outline-offset:2px}button:hover{color:var(--teal)}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}
+header{background:white;border-bottom:1px solid var(--line)}.wrap,main{width:min(1360px,93%);margin:auto}.flex,.row,.brand,nav,.legend,.tags,.round,.pill,form{display:flex;align-items:center;gap:12px}.row{justify-content:space-between}.brand{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:9px}.brand small{font-size:13px;font-weight:500;border-left:1px solid #ccdbd8;letter-spacing:1px;padding-left:14px;margin-left:6px;color:#4d6866}header .wrap{height:68px}nav{height:100%;gap:30px;font-weight:550;color:#536a69}nav a,nav button{height:100%;display:grid;align-items:center;border-bottom:3px solid transparent;padding:3px 1px 0}nav a:first-child,nav a:hover,nav button:hover{color:var(--teal);border-color:#008874}
+.btn{border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:550;background:#fff;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:#e4f7f1}.solid,.solid:hover{color:white;background:#006c60}.solid:hover{background:#095449}
+.hero{margin:24px 0 18px;position:relative;background:linear-gradient(115deg,#082f33 3%,#07504e 57%,#147468);color:#fff;overflow:hidden;border-radius:19px;padding:29px 34px}.hero>*:not(svg){position:relative}.hero>svg{position:absolute;right:0;bottom:0;height:100%;width:54%}.kicker{font-size:11px;letter-spacing:2.2px;font-weight:650;color:#a2e6d6}.kicker:before{display:inline-block;content:'';width:23px;height:2px;background:#89dbc3;vertical-align:middle;margin-right:10px}h1{font-size:clamp(24px,2.3vw,36px);line-height:1.35;letter-spacing:.3px;margin:10px 0 13px}.hero p{font-size:13px;color:#cae2de}.hero p b{color:white;font-weight:600}.hero p i{font-style:normal;opacity:.5;margin:0 12px}.pill{display:inline-flex;gap:6px;background:#ffffff1a;border:1px solid #ffffff30;border-radius:20px;padding:3px 11px;font-size:12px;vertical-align:middle;letter-spacing:0;color:#d0f8ec;margin-left:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px 25px;min-width:0;box-shadow:0 3px 10px #12333803}h2{font-size:18px;letter-spacing:.1px;font-weight:650}small,.muted,footer{font-size:12px;color:var(--muted)}.muted{margin-top:4px}.legend{gap:6px}.legend button{display:flex;align-items:center;gap:6px;padding:5px 10px;font-size:13px;border:1px solid transparent;border-radius:8px}.legend button:hover,.legend .active{border-color:#bad6ce;background:#f8fbfa}.swatch{display:inline-block;width:11px;height:11px;border-radius:3px}.t0{background:var(--a);color:#793006}.t1{background:var(--b);color:#4d6574}.t2{background:var(--c);color:#084b42}.scroll{overflow-x:auto;padding:4px;margin:9px -4px 0}.grid{display:grid;grid-template-columns:119px repeat(24,minmax(25px,1fr)) 72px;gap:5px;min-width:923px;align-items:center}.hour{font-size:11px;text-align:center;color:#667b7d;padding:2px 0}.date{font-size:14px;font-weight:600;text-align:left;display:flex;align-items:center;gap:9px;line-height:32px;border-radius:6px;padding-left:7px}.date small{font-weight:400}.date.pick{color:#006959;background:#e0f5ee}.cell{border-radius:6px;height:33px;font-size:13px;font-weight:550;position:relative}.cell:hover,.cell.chosen{box-shadow:0 0 0 1.5px white,0 0 0 3px #153e3d;z-index:1;color:#0e3734}.cell.dim{opacity:.24}.cell.chosen{opacity:1}.sum{text-align:center;letter-spacing:.3px;font-size:12px;color:#647976}.heatnote{padding-top:12px;gap:9px;flex-wrap:wrap}.heatnote button{color:var(--teal);font-size:13px;font-weight:600}.layout{display:grid;grid-template-columns:1.23fr 1fr;gap:18px;margin-top:18px}.layout .panel{display:flex;flex-direction:column}.mini{width:31px;height:31px;background:#e2f6ee;color:#007763;border-radius:9px;display:grid;place-items:center;font-size:19px}.bar{display:flex;gap:4px;height:11px;margin:16px 0 12px}.bar i{border-radius:4px;min-width:0}.percent{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.percent strong{font-size:22px;letter-spacing:-.4px}.percent div{display:flex;align-items:center;gap:8px}.stat{display:flex;align-items:center;gap:9px}.stat b{font-weight:600}.badge{padding:3px 10px;border-radius:6px;font-weight:600;font-size:13px}.split{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}.run{display:flex;align-items:baseline;gap:13px;margin:7px 0;font-size:13px}.run small{margin-left:auto;white-space:nowrap}.run span:nth-child(2){min-width:0;overflow-wrap:anywhere}.assistant{background:linear-gradient(148deg,#f0fcf8 0%,white 65%)}#answer{font-size:14px;line-height:1.85;margin:15px 0;white-space:pre-line;min-height:75px}.tags{flex-wrap:wrap;gap:7px;margin-top:auto}.tags button{border:1px solid #cfe3df;background:white;color:var(--teal);border-radius:18px;padding:5px 11px;font-size:12px}.tags button:hover{background:#e5f7f1}form{padding:6px 6px 6px 14px;border:1px solid #c4d8d4;background:white;border-radius:12px;margin-top:14px}input{min-width:0;flex:1;border:0;background:transparent;font-size:13px}input:focus-visible{outline:none}form:focus-within{border-color:#058571}form button{height:34px;width:34px;border-radius:9px;font-size:20px}footer{margin:18px 0 26px;flex-wrap:wrap}footer button{text-decoration:underline;text-underline-offset:4px}dialog{max-width:min(93%,570px);padding:24px;border:none;border-radius:17px;color:inherit}dialog::backdrop{background:#0b2b34a0}dialog p{margin:12px 0;color:#405e60}dialog h3{font-size:14px;margin-top:18px}dialog .row button{font-size:22px}select{border:1px solid var(--line);border-radius:7px;padding:5px 7px;background:white;font-size:13px}.mobile{display:none}
+@media(max-width:1070px){.grid{grid-template-columns:90px repeat(24,minmax(24px,1fr)) 65px;gap:4px;min-width:845px}.date{gap:5px;font-size:12px}.panel{padding:17px}.layout{grid-template-columns:1fr 1fr}.hero>svg{width:45%}.percent strong{font-size:17px}.brand small{display:none}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.mobile{display:inline}nav{display:none}.hero{padding:21px;margin:14px 0}.hero>svg{opacity:.55;width:62%;height:72%;right:-14%}.brand{font-size:18px}.hero h1{font-size:23px;max-width:75%}.hero h1 span{display:block}.hero p{font-size:12px}.hero p i{margin:0 5px}.hero p b{display:block}.pill{margin-left:5px}.kicker{font-size:9px;letter-spacing:1.3px}header .wrap{height:60px}.btn{padding:7px 10px}h2{font-size:16px}.panel{padding:16px}.top{align-items:flex-start;flex-direction:column;gap:8px}.legend button{padding:4px 8px}.date{position:sticky;left:0;background:white;z-index:3;box-shadow:-7px 0 white,4px 0 white}.grid{gap:4px}.cell{height:32px}.run{gap:8px}.percent{gap:6px}.percent div{gap:5px}.percent strong{font-size:17px}.bar{margin:14px 0 7px}.layout{gap:14px;margin-top:14px}#details .row{flex-wrap:wrap}.hero>svg{pointer-events:none}#export{font-size:12px}footer{gap:8px}}
+@media print{header,.tags,form,footer button,.heatnote button,.mobile{display:none!important}body{background:white}*{print-color-adjust:exact}main{width:100%}.grid{min-width:0;grid-template-columns:80px repeat(24,1fr) 60px;gap:3px}.layout{display:block}.panel{break-inside:avoid;margin:10px auto}.cell{height:24px}.hero{margin:0}.date{font-size:11px}.scroll{overflow:visible}}
+@media(max-width:820px){.grid>.hour:first-child{position:sticky;left:0;z-index:4;background:white;box-shadow:-7px 0 white,4px 0 white}.hero p i:first-of-type{display:none}.hero p b{margin-bottom:2px}.hero>svg{opacity:.4}.hero h1{max-width:90%}}
+</style></head>
+<body><header><div class="wrap row">
+<a class="brand" href="#top"><svg viewBox="0 0 38 38" width="33" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#007365"/><path d="M6 10l11 20L32 7 19 18l-4-8z" fill="#fff"/></svg>VoltQuant<small>电力市场智能体</small></a>
+<nav><a href="#week">七日预测</a><a href="#details">时段解读</a><a href="#assistant">智能问答</a><button onclick="about()">模型说明</button></nav>
+<div class="flex"><button class="btn mobile" onclick="about()">说明</button><button id="export" class="btn solid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>导出预测</button></div></div></header>
+<main id="top"><section class="hero">
+<svg viewBox="0 0 700 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe9b7"/><stop offset="1" stop-color="#fcb97a"/></linearGradient><linearGradient id="hill"><stop stop-color="#04645c" stop-opacity="0"/><stop offset="1" stop-color="#43a58a"/></linearGradient>
+<g id="turb" fill="currentColor"><path d="M-1.6 0L-4 125H4L1.6 0Z"/><g id="blade"><path d="M-1-3L-4-16Q-4-36 3-65Q4-47 2-17L1-3Z"/></g><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="4.6"/></g></defs>
+<circle cx="523" cy="112" r="61" fill="url(#sun)"/><g fill="none" stroke="#b2eee0" stroke-opacity=".16"><circle cx="523" cy="112" r="78"/><circle cx="523" cy="112" r="96"/><circle cx="523" cy="112" r="115"/></g>
+<path d="M10 186Q88 140 210 153T420 135Q515 103 619 133L703 105V200H0Z" fill="url(#hill)"/>
+<path d="M195 184Q276 138 388 157T599 151L700 120V200H190" fill="url(#hill)"/>
+<g color="#adddcc"><use href="#turb" transform="translate(365 112) scale(.52)"/><use href="#turb" transform="translate(530 141) scale(.34)"/></g>
+<g color="#e8f4e8"><use href="#turb" transform="translate(625 100) scale(.86)"/><use href="#turb" transform="translate(433 100) scale(.65)"/></g>
+<path d="M100 201Q200 151 332 175T528 174Q626 141 700 160V201Z" fill="#07534e"/>
+<g stroke="#75ceaf" fill="none" opacity=".52" id="waves"></g>
+</svg>
+<div class="kicker">SHANDONG · SPOT MARKET <span class="pill">预测快照</span></div>
+<h1>山东电力现货市场<span>峰平谷时段预测智能体</span></h1>
+<p><b>2026.12.24 — 12.30</b><i>·</i>12 月 23 日起报<i>·</i>北京时间<i>·</i>168 个时段</p>
+</section>
+<section class="panel" id="week"><div class="row top"><div><h2>七日峰平谷预测</h2><p class="muted">点击任一时段，查看三类概率与当日分布。<span class="mobile">左右滑动查看全天。</span></p></div><div class="legend" id="legend"></div></div>
+<div class="scroll" id="scroller"><div class="grid" id="grid"></div></div><div class="row heatnote"><small>列标为时段起始小时，00 对应 00:00–01:00。颜色表示预测类别。</small><button id="jump">查看选中时段 ↓</button></div></section>
+<div class="layout"><section id="details" class="panel"></section>
+<section id="assistant" class="panel assistant"><div class="row"><div class="flex"><span class="mini">✦</span><h2>预测助手</h2></div><small>本地解析 · 基于本期数据</small></div><p id="answer" aria-live="polite"></p><div class="tags"><button>哪天峰时最多？</button><button>最长连续谷时段</button><button>哪些时段分歧大？</button></div>
+<form id="ask"><input aria-label="询问预测助手" maxlength="120" placeholder="试试：12月27日几点是谷？"><button class="solid" aria-label="发送">↑</button></form>
+</section></div>
+<footer class="row"><span>VoltQuant　/　山东现货研究 · 模型预测快照，非实时行情或正式结算结果</span><div class="flex"><button onclick="about()">模型与数据说明</button><button onclick="window.print()">打印报告</button></div></footer></main>
+<dialog id="info"><div class="row"><h2>这份预测怎么读？</h2><button aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div>
+<h3>预测对象</h3><p>山东电力现货市场用户侧实时市场统一结算点的小时类别。峰、平、谷表示相对价格档位，不代表具体电价或固定分时电价表。时间均为北京时间。</p>
+<h3>模型与概率</h3><p>山东 V2 以直方图梯度提升分类器的概率占 25%、近期同小时经验概率占 75% 混合，再用动态规划选择预测序列。模型会权衡峰谷反判和相邻时段的变化，因此最终类别可能与概率最高项不同。</p>
+<h3>数据与边界</h3><p>2026 年 12 月 23 日起报，覆盖 12 月 24–30 日。历史输入来自公开复现数据、山东电力市场公开日报与已确认标签，包含快报代理标签。三类概率为模型估计，并非已验证的命中率。</p>
+<p>12 月 1–15 日的 13 个有效测试日中，模型代理积分低于近期频率基线。结果仅用于方法展示，不用于自动交易或申报。</p>
+<p>页面内置一期模型输出。问答在本地检索与计算，支持按日期、小时、类别、连续时段和概率查询，不读取个人账号，不调用云端模型。</p></dialog>
+<script>
+const data=[[1,2294,3284,4422],[1,2268,3296,4436],[1,2363,3348,4289],[2,2335,2253,5412],[2,2336,2251,5413],[1,2346,3275,4379],[1,2372,3290,4338],[1,3427,3013,3560],[1,3376,4287,2337],[2,1093,4407,4501],[1,1049,4546,4405],[1,1742,4576,3682],[2,902,1515,7583],[2,996,2126,6878],[1,1464,5307,3229],[0,6928,1715,1357],[0,7714,1032,1254],[0,7720,985,1295],[0,7796,897,1307],[0,7737,980,1283],[0,6784,1845,1371],[0,6351,2285,1364],[1,4245,3471,2285],[2,2508,3311,4181],[1,2292,3289,4419],[1,2265,3306,4429],[1,2359,3360,4281],[2,2332,2262,5406],[2,2333,2260,5407],[1,2346,3277,4378],[1,2372,3292,4336],[1,3420,3031,3550],[1,3546,4443,2011],[2,1090,4424,4486],[1,1046,4566,4388],[1,1741,4595,3664],[2,904,1502,7593],[2,998,2128,6873],[1,1490,5358,3152],[0,7010,1735,1254],[0,7752,1049,1199],[0,7778,1001,1221],[0,7853,913,1234],[0,7781,1005,1214],[0,6864,1865,1271],[0,6432,2303,1265],[1,4369,3529,2103],[2,2507,3313,4180],[1,2390,3246,4363],[1,2457,3285,4258],[1,2556,3344,4100],[2,2510,2296,5194],[2,2536,2231,5233],[1,2535,3287,4177],[1,2580,3303,4117],[1,3555,2956,3489],[1,3609,4411,1981],[2,1134,4417,4450],[1,1004,4431,4565],[1,1631,4508,3861],[2,976,1459,7564],[2,1033,2100,6866],[1,1481,5345,3174],[0,7068,1699,1234],[0,7735,1062,1202],[0,7779,1007,1214],[0,7847,906,1247],[0,7839,928,1233],[0,6871,1834,1295],[0,6455,2253,1291],[1,4437,3481,2082],[2,2611,3291,4097],[1,3083,3290,3627],[1,3133,3327,3540],[1,3217,3352,3431],[1,3215,2267,4517],[1,3216,2266,4518],[1,3206,3319,3475],[1,3159,3356,3485],[1,4157,2957,2886],[0,4040,4281,1679],[1,1492,4674,3834],[1,1271,4752,3977],[1,2089,4692,3219],[2,1305,1610,7085],[2,1383,2260,6357],[1,1895,5366,2738],[0,7110,1668,1222],[0,7721,1071,1208],[0,7772,1014,1214],[0,7792,963,1245],[0,7826,932,1242],[0,7029,1713,1259],[0,6481,2226,1292],[1,4696,3372,1933],[1,3167,3287,3546],[1,2771,3450,3779],[1,2725,3477,3798],[1,2820,3512,3668],[2,2840,2405,4755],[2,2841,2403,4756],[1,2839,3423,3738],[1,2860,3440,3700],[1,3788,3219,2993],[0,3654,4630,1717],[1,1339,4807,3854],[1,1194,4891,3915],[1,2025,4783,3192],[2,1232,1586,7182],[2,1257,2396,6348],[1,1707,5532,2761],[0,7055,1736,1209],[0,7759,1059,1182],[0,7797,1010,1193],[0,7873,934,1193],[0,7737,1080,1183],[0,7057,1739,1204],[0,6519,2264,1217],[1,4683,3414,1903],[1,3129,3332,3539],[1,2875,3367,3758],[1,2834,3384,3783],[1,2936,3411,3653],[2,2929,2323,4748],[2,2930,2322,4748],[1,2941,3347,3712],[1,2964,3361,3675],[1,3929,3074,2996],[0,3832,4379,1789],[1,1437,4659,3904],[1,1276,4741,3983],[1,2130,4641,3230],[2,1062,1604,7334],[2,1295,2296,6409],[1,1851,5384,2765],[0,7089,1685,1226],[0,7804,1003,1193],[0,7832,962,1206],[0,7908,891,1201],[0,7786,1009,1205],[0,7078,1710,1212],[0,6536,2233,1231],[1,4667,3389,1945],[1,3065,3312,3623],[1,2296,3313,4391],[1,2244,3314,4442],[1,2339,3360,4301],[2,2311,2267,5422],[2,2311,2265,5423],[1,2321,3292,4387],[1,2346,3308,4346],[1,3400,3033,3567],[1,3242,4238,2520],[2,1077,4436,4487],[1,1031,4571,4398],[1,1746,4594,3660],[2,927,1593,7480],[2,1003,2146,6851],[1,1368,5280,3352],[0,6669,1705,1626],[0,7534,1023,1442],[0,7459,981,1560],[0,7550,916,1534],[0,7479,993,1529],[0,6541,1798,1661],[0,6102,2245,1653],[1,4036,3389,2575],[1,2493,3294,4213]];
+const $=id=>document.getElementById(id),cats=['峰','平','谷'],day=d=>'12月'+(d+24)+'日',hh=h=>String(h).padStart(2,'0'),time=(a,b=a+1)=>hh(a)+':00–'+hh(b)+':00'
+const days=Array.from({length:7},(_,i)=>i),hours=Array.from({length:24},(_,i)=>i),row=d=>data.slice(d*24,d*24+24),count=(r,k)=>r.filter(x=>x[0]===k).length
+let current=16,filter=-1
+function about(){$('info').showModal()}
+for(let i=0;i<12;i++)$('waves').innerHTML+='<path d="M10 '+(183+i*4)+' Q180 '+(125+i*6)+' 378 '+(180+i*3)+' T720 '+(167+i*3)+'"/>'
+function runs(d,k){
+ const a=[],r=row(d)
+ for(let h=0;h<24;h++)if(r[h][0]===k){if(a.length&&a.at(-1)[1]===h)a.at(-1)[1]++;else a.push([h,h+1])}
+ return a
+}
+function windows(d,k){return runs(d,k).map(([a,b])=>time(a,b)).join('、')||'无'}
+function show(i,follow=true){
+ current=i
+ let d=Math.floor(i/24),h=i%24,values=data[i].slice(1),pick=data[i][0],top=values.indexOf(Math.max(...values))
+ document.querySelectorAll('.cell').forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',i===j)})
+ document.querySelectorAll('.date').forEach((b,j)=>b.classList.toggle('pick',j===d))
+ $('jump').textContent=day(d)+' '+time(h)+' · 时段解读 ↓'
+ $('details').innerHTML='<div class="row"><h2>时段解读</h2><div class="flex"><select id="date" aria-label="选择预测日期">'+days.map(j=>'<option value="'+j+'" '+(j===d?'selected':'')+'>'+day(j)+'</option>').join('')+'</select><select id="hour" aria-label="选择小时">'+hours.map(j=>'<option value="'+j+'" '+(j===h?'selected':'')+'>'+time(j)+'</option>').join('')+'</select></div></div>'+
+ '<div class="bar">'+values.map((x,k)=>'<i class="t'+k+'" style="flex:'+x+'"></i>').join('')+'</div><div class="percent">'+values.map((x,k)=>'<div><i class="swatch t'+k+'"></i>'+cats[k]+'<strong>'+(x/100).toFixed(1)+'%</strong></div>').join('')+'</div>'+
+ '<p class="muted">模型选为「'+cats[pick]+'」。'+(top!==pick?'「'+cats[top]+'」概率更高，序列优化综合考虑了转折与峰谷反判。':'该类别在三个档位中概率最高。')+'</p><div class="split">'+cats.map((n,k)=>'<div class="run"><span class="badge t'+k+'">'+n+'</span><span>'+windows(d,k)+'</span><small>'+count(row(d),k)+' 小时</small></div>').join('')+'</div>'
+ $('date').onchange=e=>show(+e.target.value*24+h)
+ $('hour').onchange=e=>show(d*24+ +e.target.value)
+ if(follow)$('answer').textContent=day(d)+' '+time(h)+' 预测为'+cats[pick]+'时段。当天有 '+count(row(d),0)+' 个峰时、'+count(row(d),2)+' 个谷时。\n'+(runs(d,0).length?'最长连续峰时段为 '+time(...runs(d,0).sort((x,y)=>y[1]-y[0]-x[1]+x[0])[0])+'。':'')
+ const el=$('grid').querySelector('.chosen'),sc=$('scroller')
+ if(el.offsetLeft-sc.offsetLeft-sc.scrollLeft<95||el.getBoundingClientRect().right>sc.getBoundingClientRect().right)sc.scrollLeft+=el.getBoundingClientRect().left-sc.getBoundingClientRect().left-sc.clientWidth*.55
+}
+$('grid').innerHTML='<span class="hour">日期 / 小时</span>'+hours.map(h=>'<span class="hour">'+hh(h)+'</span>').join('')+'<span class="hour">峰 / 平 / 谷</span>'+days.map(d=>'<button class="date" data-i="'+(d*24)+'">12.'+(d+24)+' <small>周'+'四五六日一二三'[d]+'</small></button>'+row(d).map(([k],h)=>'<button class="cell t'+k+'" data-i="'+(d*24+h)+'" aria-label="'+day(d)+' '+time(h)+' '+cats[k]+'" title="'+day(d)+' '+time(h)+' · '+cats[k]+'">'+cats[k]+'</button>').join('')+'<span class="sum">'+cats.map((_,k)=>count(row(d),k)).join(' / ')+'</span>').join('')
+$('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i+(b.classList.contains('date')?current%24:0))}
+$('grid').onkeydown=e=>{
+ const i=+e.target.dataset.i,move={ArrowLeft:-1,ArrowRight:1,ArrowUp:-24,ArrowDown:24}[e.key]
+ if(move&&e.target.classList.contains('cell')){e.preventDefault();let j=Math.min(167,Math.max(0,i+move));show(j);$('grid').querySelector('.chosen').focus({preventScroll:true})}
+}
+$('legend').innerHTML=cats.map((n,k)=>'<button title="突出显示'+n+'时段"><i class="swatch t'+k+'"></i>'+n+' '+count(data,k)+' 小时</button>').join('')
+Array.from($('legend').children).forEach((b,k)=>b.onclick=()=>{
+ filter=filter===k?-1:k
+ Array.from($('legend').children).forEach((n,j)=>n.classList.toggle('active',filter===j))
+ document.querySelectorAll('.cell').forEach((n,j)=>n.classList.toggle('dim',filter!==-1&&data[j][0]!==filter))
+ if(filter!==-1&&data[current][0]!==filter)show(data.findIndex(x=>x[0]===k))
+})
+$('jump').onclick=()=>$('details').scrollIntoView({behavior:'smooth',block:'center'})
+function respond(q){
+ const date=q.match(/(?:12[-/.月])?(\d{1,2})[日号]|12[-/.](\d{1,2})/),hour=q.match(/(\d{1,2})(?:[:：]00|点|时(?!间))/)
+ let d=date?Number(date[1]||date[2])-24:Math.floor(current/24),k=cats.findIndex(c=>q.includes(c))
+ if(/今天|明天|明日|今日|实时|最新/.test(q))return '本期是 2026 年 12 月 24–30 日的预测快照。请指定日期，例如「12月26日有哪些峰时？」'
+ if(d<0||d>6||hour&&+hour[1]>23||/\d+月/.test(q)&&!q.includes('12月')||/20\d\d[-年]/.test(q)&&!q.includes('2026'))return '本期只覆盖 2026 年 12 月 24–30 日，每天 00 至 23 时。'
+ const scope=date?[d]:days
+ if(hour){
+ let h=+hour[1],i=d*24+h;show(i,false)
+ return day(d)+' '+time(h)+' 预测为'+cats[data[i][0]]+'。\n'+cats.map((n,j)=>n+' '+(data[i][j+1]/100).toFixed(1)+'%').join('，')+'。'
+ }
+ if(/分歧|不确定|接近|模糊/.test(q)){
+ let list=scope.flatMap(j=>row(j).map((x,h)=>{let a=x.slice(1).sort((a,b)=>b-a);return {i:j*24+h,diff:a[0]-a[1]}})).sort((a,b)=>a.diff-b.diff).slice(0,3)
+ show(list[0].i,false)
+ return '前两类概率最接近的时段（差值越小，分歧越大）\n'+list.map(o=>day(Math.floor(o.i/24))+' '+time(o.i%24)+'，相差 '+(o.diff/100).toFixed(2)+' 个百分点').join('\n')
+ }
+ if(/最长|连续/.test(q)){
+ let c=k<0?2:k,arr=scope.flatMap(j=>runs(j,c).map(([a,b])=>({d:j,a,b,n:b-a}))).sort((x,y)=>y.n-x.n)
+ if(!arr.length)return '所选区间没有该类时段。'
+ let x=arr[0];show(x.d*24+x.a,false)
+ return '按日统计，最长连续'+cats[c]+'时段为 '+x.n+' 小时。\n'+arr.filter(z=>z.n===x.n).map(z=>day(z.d)+' '+time(z.a,z.b)).join('、')+'。'
+ }
+ if(/最多|最少|哪天|哪一日/.test(q)){
+ let c=k<0?0:k,ns=days.map(j=>count(row(j),c)),best=(q.includes('少')?Math.min:Math.max)(...ns),matches=days.filter(j=>ns[j]===best)
+ show(matches[0]*24+Math.max(0,row(matches[0]).findIndex(x=>x[0]===c)),false)
+ return matches.map(day).join('、')+'的'+cats[c]+'时段'+(q.includes('少')?'最少':'最多')+'，每天 '+best+' 小时。'
+ }
+ if(/一周|七日|本周|总体|合计|总共/.test(q))return '七日共 168 小时。'+cats.map((n,j)=>n+'时 '+count(data,j)+' 小时，占 '+(count(data,j)/1.68).toFixed(1)+'%').join('；')+'。'
+ if(date||k>=0||/分布|日内/.test(q)){
+ show(d*24+(k<0?current%24:Math.max(0,row(d).findIndex(x=>x[0]===k))),false)
+ return day(d)+'预测\n'+cats.map((n,j)=>n+'时 '+count(row(d),j)+' 小时：'+windows(d,j)).filter((_,j)=>k===-1||j===k||q.includes('峰谷')&&j===2||q.includes('峰平谷')).join('\n')
+ }
+ return '可查询峰平谷时段、逐时概率和连续窗口。例如「12月28日17点」「哪天谷时最多」「本周分布」。'
+}
+function ask(q){$('answer').textContent=respond(q.trim());$('ask').reset()}
+$('ask').onsubmit=e=>{e.preventDefault();ask($('ask').querySelector('input').value)}
+document.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>ask(b.textContent))
+$('export').onclick=()=>{
+ const rows=data.map(([k,...v],i)=>['2026-12-23','2026-12-'+(24+Math.floor(i/24)),hh(i%24)+':00',hh(i%24+1)+':00',cats[k],...v.map(x=>(x/100).toFixed(2)+'%')].join(','))
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF起报日期,预测日期,开始时间,结束时间,预测类别,峰概率,平概率,谷概率\r\n'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='山东峰平谷预测_20261224-1230.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+show(16)
+</script></body></html>
